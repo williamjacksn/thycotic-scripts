@@ -16,7 +16,7 @@ def get_obsolete_secrets() -> list:
             sql = '''
                 select s.thycotic_secret_id, s.cloud, s.machine_id
                 from machine_creds_in_thycotic s
-                left join cloud_vm_ownership m on m.machine_id = s.machine_id
+                left join v_cloud_machines m on m.machine_id = s.machine_id
                 where m.machine_id is null
             '''
             cur.execute(sql)
