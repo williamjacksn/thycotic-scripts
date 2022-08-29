@@ -60,6 +60,23 @@ def main_job():
             psycopg2.extras.execute_batch(cur, sql, records)
             cur.execute('delete from machine_creds_in_thycotic where synced is false')
 
+    # update ops-web with details of machine credentials that were added to thycotic manually
+    with cnx:
+        with cnx.cursor() as cur:
+            cur.execute('''
+                insert into ops_web_prod_na.windows_credentials (cloud, machine_id, password)
+                select m.cloud, m.id, '_exported_'
+                from ops_web_prod_na.virtual_machines m
+                left join ops_web_prod_na.windows_credentials c on c.machine_id = m.id
+                left join machine_creds_in_thycotic t on t.machine_id = m.id
+                where m.visible
+                and m.platform = 'windows'
+                and m.no_demo_ops is null
+                and c.password is null
+                and t.thycotic_secret_id is not null
+            ''')
+            log.info(f'Updated Ops Web with {cur.rowcount} password flags')
+
     cnx.close()
 
 
