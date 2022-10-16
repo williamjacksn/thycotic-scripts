@@ -28,7 +28,7 @@ six==1.16.0
     # via apscheduler
 thysecser==2022.4
     # via -r requirements.in
-tzdata==2022.4
+tzdata==2022.5
     # via pytz-deprecation-shim
 tzlocal==4.2
     # via apscheduler
