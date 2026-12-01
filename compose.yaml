@@ -1,6 +1,5 @@
 services:
   shell:
-    image: ghcr.io/informatica-na-presales-ops/thycotic-scripts
+    build: .
+    image: ghcr.io/williamjacksn/thycotic-scripts
     init: true
-    volumes:
-      - ./:/home/python/thycotic-scripts
