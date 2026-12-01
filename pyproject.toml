@@ -3,7 +3,7 @@ name = "thycotic-scripts"
 version = "2022.3"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.15"
 dependencies = [
     "apscheduler>=3.11.3",
     "notch>=2026.0",
